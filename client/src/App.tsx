@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Redirect, Router as WouterRouter } from "wouter";
 import { useBrowserLocation } from "wouter/use-browser-location";
 import { useEffect } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -21,7 +21,8 @@ import PromotionPage from "@/pages/PromotionPage";
 import TermsPage from "@/pages/TermsPage";
 import BrandDetailPage from "@/pages/BrandDetailPage";
 import ResetPasswordPage from "@/pages/ResetPasswordPage";
-import OccasionPage from "@/pages/OccasionPage";
+import EventsPage from "@/pages/EventsPage";
+import EventDetailPage from "@/pages/EventDetailPage";
 import PaymentResultPage from "@/pages/PaymentResultPage";
 import NewArrivalsPage from "@/pages/NewArrivalsPage";
 import AdminPage from "@/pages/AdminPage";
@@ -63,7 +64,9 @@ function App() {
                     <Route path="/promotions" component={PromotionPage} />
                     <Route path="/terms" component={TermsPage} />
                     <Route path="/reset-password" component={ResetPasswordPage} />
-                    <Route path="/occasion" component={OccasionPage} />
+                    <Route path="/events/:id" component={EventDetailPage} />
+                    <Route path="/events" component={EventsPage} />
+                    <Route path="/occasion">{() => <Redirect to="/" />}</Route>
                     <Route path="/new-arrivals" component={NewArrivalsPage} />
                     <Route path="/payment-result" component={PaymentResultPage} />
                     <Route path="/blog/:slug" component={WineBlogPostPage} />

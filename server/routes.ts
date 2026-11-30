@@ -9,7 +9,8 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { getStockMap, appendMember, initMembersSheet, checkStockAvailability } from "./googleSheets";
 import { storeResetToken, consumeResetToken } from "./storage"; // now async (PostgreSQL)
-import { sendPasswordResetEmail } from "./email";
+import { sendPasswordResetEmail, sendEventRegistration } from "./email";
+import { EVENTS } from "@shared/events";
 import { xero, setXeroTokens, isXeroConnected, createXeroInvoice } from "./xero";
 import { createPayment, verifyCallbackSignature } from "./paymentAsia";
 import { sendOrderNotificationToAdmin, sendOrderConfirmationToCustomer } from "./email";
@@ -118,6 +119,29 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Fine & Rare collection
   app.get("/api/fine-rare", (_req, res) => {
     res.json(fineRareData);
+  });
+
+  // ── Event registration ───────────────────────────────────────────────────
+  app.post("/api/events/register", async (req, res) => {
+    try {
+      const { eventId, name, phone, email, seats, notes } = req.body || {};
+      const ev = EVENTS.find((e) => e.id === eventId);
+      if (!ev) return res.status(404).json({ error: "Event not found" });
+      const n = String(name || "").trim().slice(0, 100);
+      const ph = String(phone || "").trim().slice(0, 40);
+      const em = String(email || "").trim().slice(0, 150);
+      const st = Math.max(1, Math.min(ev.maxSeats, Math.floor(Number(seats) || 1)));
+      if (!n || !ph || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        return res.status(400).json({ error: "Missing or invalid fields" });
+      }
+      const rn = String(notes || "").trim().slice(0, 500);
+      console.log(`[Event] ${ev.id} | ${n} | ${ph} | ${em} | x${st} | ${rn}`);
+      await sendEventRegistration(ev, { name: n, phone: ph, email: em, seats: st, notes: rn });
+      res.json({ success: true });
+    } catch (err) {
+      console.error("[Event] Error:", err);
+      res.status(500).json({ error: "Failed to register" });
+    }
   });
 
   // ── Occasions ───────────────────────────────────────────────────────────

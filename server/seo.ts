@@ -1,5 +1,6 @@
 // Server-side SEO: injects per-page <title>, meta, canonical, JSON-LD and crawlable
 // text/links into the SPA shell so search engines see real content without running JS.
+import { EVENTS } from "@shared/events";
 import { productTitle, productMetaDesc, brandTitle } from "../client/src/lib/slugs";
 
 export const BASE_URL = "https://www.terroirandcraft.online";
@@ -8,7 +9,7 @@ const DEFAULT_IMAGE = `${BASE_URL}/bottle-shots/og-default.png`;
 
 const KNOWN_TOP = new Set([
   "", "wines", "spirits", "brands", "about", "cart", "sommelier", "member", "fine-rare",
-  "promotions", "terms", "reset-password", "occasion", "new-arrivals", "payment-result",
+  "promotions", "terms", "reset-password", "events", "new-arrivals", "payment-result",
   "blog", "admin",
 ]);
 const NOINDEX_TOP = new Set(["cart", "member", "admin", "payment-result", "reset-password"]);
@@ -259,10 +260,21 @@ export function buildPage(urlPath: string, query: Record<string, any>, products:
       bodyHtml: `<h1>Fine &amp; Rare wine</h1>` };
   }
 
-  if (top === "occasion") {
-    return { status: 200, title: "Wine by Occasion — Gifts, BBQ, Hotpot | Terroir & Craft HK",
-      description: "Find the right wine for the occasion: gifts, easy-drinking reds, BBQ, hotpot and staff picks.", canonical: `${BASE_URL}/occasion`,
-      bodyHtml: `<h1>Wine by occasion</h1>` };
+  if (top === "events" && parts[1]) {
+    const ev = EVENTS.find((e) => e.id === decodeURIComponent(parts[1]));
+    if (!ev) {
+      return { status: 404, title: "Event not found | Terroir & Craft", description: DEFAULT_DESC, noindex: true,
+        bodyHtml: `<h1>Event not found</h1><p>${link("/events", "All events")}</p>` };
+    }
+    return { status: 200, title: `${ev.title} ${ev.titleEn} | Terroir & Craft HK`,
+      description: clip(ev.summary.join(" "), 160), canonical: `${BASE_URL}/events/${ev.id}`,
+      bodyHtml: `<h1>${esc(ev.title)}</h1><p>${esc(ev.dateLabel)} ${esc(ev.timeLabel)} · ${esc(ev.venue)}, ${esc(ev.address)}</p><p>${esc(ev.price)} ${esc(ev.priceNote)}</p>${ev.summary.map((t) => `<p>${esc(t)}</p>`).join("")}<ul>${ev.menu.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` };
+  }
+
+  if (top === "events") {
+    return { status: 200, title: "Events 活動 — 品酒晚宴及活動報名 | Terroir & Craft HK",
+      description: "Terroir & Craft 即將舉行的品酒晚宴及活動，包括大公館 x Mollydooker 酒莊晚宴，立即報名。", canonical: `${BASE_URL}/events`,
+      bodyHtml: `<h1>Events 活動</h1><ul>${EVENTS.map((e) => `<li>${link("/events/" + e.id, e.title)} — ${esc(e.dateLabel)}</li>`).join("")}</ul>` };
   }
 
   if (top === "terms") {

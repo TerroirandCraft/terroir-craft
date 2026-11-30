@@ -1,6 +1,7 @@
 import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
+import { EVENTS } from "@shared/events";
 import { buildPage, renderHtml, LEGACY_PREFIX } from "./seo";
 
 const BASE_URL = "https://www.terroirandcraft.online";
@@ -43,12 +44,8 @@ export function serveStatic(app: Express) {
         { loc: "/about", priority: "0.5", changefreq: "monthly" },
         { loc: "/promotions", priority: "0.7", changefreq: "weekly" },
         { loc: "/new-arrivals", priority: "0.8", changefreq: "daily" },
-        // Occasion pages
-        { loc: "/occasion?type=gifts", priority: "0.7", changefreq: "weekly" },
-        { loc: "/occasion?type=easyreds", priority: "0.7", changefreq: "weekly" },
-        { loc: "/occasion?type=staffpicks", priority: "0.7", changefreq: "weekly" },
-        { loc: "/occasion?type=bbq", priority: "0.7", changefreq: "weekly" },
-        { loc: "/occasion?type=hotpot", priority: "0.7", changefreq: "weekly" },
+        { loc: "/events", priority: "0.7", changefreq: "weekly" },
+        ...EVENTS.map((e) => ({ loc: `/events/${e.id}`, priority: "0.6", changefreq: "weekly" })),
       ];
 
       // Brand pages
@@ -92,6 +89,7 @@ export function serveStatic(app: Express) {
   // Old website (previous host) language URLs -> home
   app.use((req, res, next) => {
     if (LEGACY_PREFIX.test(req.path)) return res.redirect(301, "/");
+    if (/^\/occasion\/?$/i.test(req.path)) return res.redirect(301, "/");
     next();
   });
 

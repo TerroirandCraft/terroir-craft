@@ -302,3 +302,63 @@ export async function sendPasswordResetEmail(
     throw err;
   }
 }
+
+// ── Event registration emails ────────────────────────────────────────────────
+
+const escHtml = (s: unknown) =>
+  String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export async function sendEventRegistration(
+  ev: { title: string; dateLabel: string; timeLabel: string; venue: string; address: string; price: string; priceNote: string; phone: string },
+  reg: { name: string; phone: string; email: string; seats: number; notes?: string },
+): Promise<void> {
+  if (!RESEND_API_KEY) return;
+  const ADMIN_EMAIL = process.env.ADMIN_NOTIFY_EMAIL || "eshop@terroirandcraft.com";
+  const row = (k: string, v: string) =>
+    `<tr><td style="color:#888;font-size:12px;padding:4px 12px 4px 0;vertical-align:top">${k}</td><td style="padding:4px 0">${v}</td></tr>`;
+
+  const adminHtml = `<!DOCTYPE html><html><body style="font-family:Arial,sans-serif;background:#f8f5f0;padding:32px">
+<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">
+  <div style="background:#7a1e2e;color:#fff;padding:24px 32px"><h2 style="margin:0;font-weight:400">New Event Registration</h2>
+  <p style="margin:4px 0 0;opacity:.7;font-size:13px">${escHtml(ev.title)}</p></div>
+  <div style="padding:24px 32px"><table style="border-collapse:collapse">
+    ${row("Name", escHtml(reg.name))}${row("Phone", escHtml(reg.phone))}${row("Email", escHtml(reg.email))}
+    ${row("Guests", String(reg.seats))}${row("Remarks", escHtml(reg.notes || "-"))}
+    ${row("Submitted", new Date().toLocaleString("zh-HK", { timeZone: "Asia/Hong_Kong" }) + " HKT")}
+  </table></div></div></body></html>`;
+
+  const custHtml = `<!DOCTYPE html><html><body style="font-family:Arial,sans-serif;background:#f8f5f0;padding:32px">
+<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">
+  <div style="background:#7a1e2e;color:#fff;padding:24px 32px"><h2 style="margin:0;font-weight:400">報名已收到</h2>
+  <p style="margin:4px 0 0;opacity:.8;font-size:13px">${escHtml(ev.title)}</p></div>
+  <div style="padding:24px 32px;font-size:14px;line-height:1.7;color:#333">
+    <p>${escHtml(reg.name)} 你好，多謝報名。我們已收到你的申請，同事會盡快與你聯絡確認座位。</p>
+    <table style="border-collapse:collapse">
+      ${row("日期", escHtml(ev.dateLabel))}${row("時間", escHtml(ev.timeLabel))}
+      ${row("地點", escHtml(ev.venue) + "<br>" + escHtml(ev.address))}
+      ${row("費用", escHtml(ev.price) + "（" + escHtml(ev.priceNote) + "）")}
+      ${row("人數", String(reg.seats) + " 位")}
+    </table>
+    <p style="margin-top:16px">如有查詢，歡迎致電 (852) ${escHtml(ev.phone)} 或電郵 eshop@terroirandcraft.com。</p>
+  </div>
+  <div style="padding:16px 32px;background:#f8f5f0;font-size:11px;color:#999;text-align:center">Terroir & Craft 天地人酒業</div>
+</div></body></html>`;
+
+  try {
+    await getResend().emails.send({
+      from: `${SITE_NAME} <${FROM_EMAIL}>`,
+      to: [ADMIN_EMAIL],
+      replyTo: reg.email,
+      subject: `Event registration — ${ev.title} — ${reg.name} x${reg.seats}`,
+      html: adminHtml,
+    });
+    await getResend().emails.send({
+      from: `${SITE_NAME} <${FROM_EMAIL}>`,
+      to: [reg.email],
+      subject: `報名已收到 — ${ev.title}`,
+      html: custHtml,
+    });
+  } catch (err) {
+    console.error("[Email] Event registration failed:", err);
+  }
+}
