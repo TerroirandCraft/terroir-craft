@@ -474,6 +474,78 @@ const SOCIAL_POSTS = [
   },
 ];
 
+// ─── ON SALE NOW CAROUSEL ─────────────────────────────────────────────────
+function PromoCarousel({ products }: { products: Product[] }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const onSale = products
+    .filter((p) => p.promo_price && p.promo_price < p.price)
+    .sort((a, b) => {
+      const wa = (a.promotions || []).includes("weekly") ? 1 : 0;
+      const wb = (b.promotions || []).includes("weekly") ? 1 : 0;
+      if (wa !== wb) return wb - wa;
+      return (1 - b.promo_price! / b.price) - (1 - a.promo_price! / a.price);
+    })
+    .slice(0, 24);
+  if (onSale.length === 0) return null;
+
+  const scrollBy = (dir: 1 | -1) => {
+    const el = scrollRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+
+  return (
+    <section className="py-16 bg-background" data-testid="section-on-sale">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex items-end justify-between mb-8">
+          <div>
+            <p className="font-body text-xs tracking-[0.2em] uppercase text-[hsl(355,62%,28%)] mb-3">On Sale Now 優惠之選</p>
+            <h2 className="font-display text-3xl md:text-4xl font-light text-foreground">Limited-Time Offers</h2>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => scrollBy(-1)}
+              aria-label="Previous"
+              className="w-10 h-10 rounded-full border border-border bg-card hover:bg-muted flex items-center justify-center"
+              data-testid="button-promo-prev"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => scrollBy(1)}
+              aria-label="Next"
+              className="w-10 h-10 rounded-full border border-border bg-card hover:bg-muted flex items-center justify-center"
+              data-testid="button-promo-next"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={scrollRef}
+          className="overflow-x-auto snap-x snap-mandatory pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <div className="grid grid-rows-2 grid-flow-col gap-4 auto-cols-[calc(50%-8px)] sm:auto-cols-[calc(33.333%-11px)] md:auto-cols-[calc(25%-12px)] lg:auto-cols-[calc(20%-13px)]">
+            {onSale.map((product) => (
+              <div key={product.id} className="snap-start [&>*]:h-full">
+                <WineCard product={product} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="text-center mt-6">
+          <Link href="/promotions">
+            <Button variant="outline" className="font-body" data-testid="button-view-all-promos">
+              View All Promotions <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const { data: products = [] } = useQuery<Product[]>({
     queryKey: ["/api/products"],
@@ -563,90 +635,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── SHOP BY OCCASION ─── */}
-      <section className="py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10">
-            <p className="font-body text-xs tracking-[0.2em] uppercase text-[hsl(355,62%,28%)] mb-3">Shop by Occasion</p>
-            <h2 className="font-display text-3xl md:text-4xl font-light text-foreground">
-              Find the Perfect Bottle
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {[
-              {
-                label: "Gifts",
-                labelZh: "送禮之選",
-                img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80&auto=format&fit=crop",
-                occasion: "gifts",
-              },
-              {
-                label: "Under HK$300",
-                labelZh: "包括 Promotion 價低於 HK$300",
-                img: "https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=800&q=80&auto=format&fit=crop",
-                occasion: "under300",
-              },
-              {
-                label: "Easy-Drinking Reds",
-                labelZh: "Smooth, juicy and approachable",
-                img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=80&auto=format&fit=crop",
-                occasion: "easyreds",
-                overlay: "linear-gradient(to top, rgba(50,15,15,0.88) 0%, rgba(50,15,15,0.25) 60%, rgba(50,15,15,0.0) 100%)",
-              },
-              {
-                label: "Champagne & Sparkling",
-                labelZh: "Celebrate with fine bubbles",
-                img: `${API_BASE}/champagne-boizel.jpg`,
-                occasion: "champagne",
-                overlay: "linear-gradient(to top, rgba(8,6,3,0.88) 0%, rgba(8,6,3,0.25) 60%, rgba(8,6,3,0.0) 100%)",
-              },
-              {
-                label: "Staff Picks",
-                labelZh: "Our current top picks",
-                img: "https://images.unsplash.com/photo-1547595628-c61a29f496f0?w=800&q=80&auto=format&fit=crop",
-                occasion: "staffpicks",
-                overlay: "linear-gradient(to top, rgba(8,20,28,0.90) 0%, rgba(8,20,28,0.3) 60%, rgba(8,20,28,0.0) 100%)",
-              },
-              {
-                label: "HK Hotpot 打邊爐",
-                labelZh: "火鍋配酒",
-                img: `${API_BASE}/hotpot.jpg`,
-                occasion: "hotpot",
-              },
-              {
-                label: "BBQ & Grill",
-                labelZh: "BBQ 燒烤配酒",
-                img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&q=80&auto=format&fit=crop",
-                occasion: "bbq",
-              },
-            ].map((cat: any) => (
-              <Link key={cat.label} href={`/wines?occasion=${cat.occasion}`} asChild>
-                <a className="relative group rounded-xl overflow-hidden block aspect-[4/3] cursor-pointer">
-                  {/* Background image */}
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                    style={{ backgroundImage: `url('${cat.img}')` }}
-                  />
-                  {/* Overlay — custom per card or default */}
-                  <div
-                    className="absolute inset-0 transition-all duration-300"
-                    style={{ background: cat.overlay || "linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.28) 60%, rgba(0,0,0,0.0) 100%)" }}
-                  />
-                  {/* Text */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className="font-script text-2xl text-white leading-tight">{cat.label}</h3>
-                    <p className="font-body text-xs mt-1" style={{ color: "rgba(255,255,255,0.65)" }}>{cat.labelZh}</p>
-                  </div>
-                  {/* Arrow */}
-                  <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                    <ArrowRight className="w-4 h-4 text-white" />
-                  </div>
-                </a>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ─── ON SALE NOW (promotion carousel, 2 rows) ─── */}
+      <PromoCarousel products={products} />
 
       {/* ─── BRANDS LOGO GRID ─── */}
       <section className="py-20 bg-muted/30">
