@@ -183,6 +183,10 @@ export function buildPage(urlPath: string, query: Record<string, any>, products:
     const raw = decodeURIComponent(parts[1]);
     const brand = brands.find((b) => b.toLowerCase() === raw.toLowerCase()) || raw;
     const list = products.filter((p) => p.brand === brand);
+    if (list.length === 0) {
+      return { status: 404, title: "Brand not found | Terroir & Craft", description: DEFAULT_DESC, noindex: true,
+        bodyHtml: `<h1>Brand not found</h1><p>${link("/brands", "All brands")}</p>` };
+    }
     return {
       status: 200, title: brandTitle(brand),
       description: `${brand} wines available in Hong Kong from Terroir & Craft — exclusive HK agency. Shop ${brand} online with free delivery over HK$1,000.`,
@@ -214,6 +218,10 @@ export function buildPage(urlPath: string, query: Record<string, any>, products:
     const id = parts[1];
     const m = id ? PROMO_META[id] : undefined;
     const list = id ? products.filter((p) => Array.isArray(p.promotions) ? p.promotions.includes(id) : p.promotion === id) : products.filter((p) => num(p.promo_price));
+    if (id && list.length === 0) {
+      return { status: 404, title: "Promotion not found | Terroir & Craft", description: DEFAULT_DESC, noindex: true,
+        bodyHtml: `<h1>Promotion not found</h1><p>${link("/promotions", "All promotions")}</p>` };
+    }
     return {
       status: 200,
       title: m?.title || "Wine Promotions & Special Offers | Terroir & Craft 天地人酒業",

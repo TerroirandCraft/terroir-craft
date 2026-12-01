@@ -585,7 +585,7 @@ function MemberDashboard() {
           })}
         </div>
         <p className="font-body text-[11px] text-muted-foreground mt-3 leading-relaxed">
-          ⚠️ Fine & Rare、Bordeaux 2022 Promotion 及其他特價商品均不適用會員折扣
+          ⚠️ Fine & Rare 及其他特價商品均不適用會員折扣
         </p>
       </div>
 

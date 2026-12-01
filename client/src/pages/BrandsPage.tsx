@@ -32,7 +32,6 @@ const BRAND_LOGO_FILES: Record<string, string> = {
   "Arillo in Terrabianca": "Arillo in Terrabianca.jpg",
   "Tenuta di Ciclopi": "Tenuta di Ciclopi.jpg",
   "La Maliosa": "La Maliosa.jpg",
-  "Clos Bellane": "Clos Bellane.jpg",
   "Cape Swallow": "Cape Swallow.jpg",
   "La Manufacture": "La Manufacture.jpg",
   "Chateau Mihope": "Chateau Mihope.jpg",
