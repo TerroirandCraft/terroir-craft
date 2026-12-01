@@ -310,6 +310,19 @@ export default function PromotionPage() {
             </div>
           </div>
         </>
+      ) : promoId === "italia1990s" ? (
+        <div style={{ background: "#1a0509" }}>
+          <h1 className="sr-only">1990s Italia 意大利陳年酒節</h1>
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={`${API_BASE}/italia1990s-desktop.jpg?v=3`} />
+            <img
+              src={`${API_BASE}/italia1990s-mobile.jpg?v=3`}
+              alt="1990s Italia 意大利陳年酒節 · 擺咗三十年，終於飲得"
+              className="block w-full h-auto mx-auto"
+              style={{ maxWidth: 1920 }}
+            />
+          </picture>
+        </div>
       ) : (
       <div
         className="relative overflow-hidden"
