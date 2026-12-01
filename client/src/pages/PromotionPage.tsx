@@ -49,6 +49,15 @@ export const PROMOTIONS: Record<string, {
     heroGradient: "linear-gradient(135deg, hsl(220,60%,10%) 0%, hsl(200,40%,14%) 40%, hsl(220,55%,18%) 100%)",
     accentColor: "hsl(48, 90%, 58%)",
   },
+  italia1990s: {
+    id: "italia1990s",
+    title: "1990s ITALIA",
+    subtitle: "意大利陳年酒節 · Italian Cellar Selection 1990–1999",
+    description: "16 cellar-aged Italian reds from 1990 to 1999 — Barolo and Barbaresco from Piedmont, Brunello and Super Tuscans from Tuscany, plus a 1990 Merlot from Collio. Bottles aged 27 to 36 years, with scores up to 99 from The Wine Advocate. 搵番支你出世嗰年嘅酒。",
+    tag: "Cellar-Aged · Exclusive Offer",
+    heroGradient: "linear-gradient(135deg, hsl(350,70%,9%) 0%, hsl(355,62%,16%) 45%, hsl(30,35%,12%) 100%)",
+    accentColor: "hsl(42, 70%, 60%)",
+  },
   realm2026: {
     id: "realm2026",
     hidden: true, // set to false (and restore promo prices, see server/realm-promo-backup.json) to relaunch at month end
@@ -81,16 +90,27 @@ function realmSeries(name: string): string {
   return REALM_SERIES_ORDER[0];
 }
 
+// 1990s Italia: group by region
+const ITALIA_GROUPS = ["Piedmont · 皮埃蒙特", "Tuscany · 托斯卡納", "Collio · 科利奧"];
+function italiaGroup(region?: string): string {
+  const r = region || "";
+  if (r.includes("Piedmont")) return ITALIA_GROUPS[0];
+  if (r.includes("Tuscany")) return ITALIA_GROUPS[1];
+  return ITALIA_GROUPS[2];
+}
+
 // ── Score Badge ───────────────────────────────────────────────────────────────
 function ScoreBadge({ source, score }: { source: string; score: number }) {
   const colors: Record<string, string> = {
     WA: "bg-red-900/80 text-red-100 border-red-700/50",
     JS: "bg-amber-900/80 text-amber-100 border-amber-700/50",
     JR: "bg-emerald-900/80 text-emerald-100 border-emerald-700/50",
+    AG: "bg-rose-900/80 text-rose-100 border-rose-700/50",
   };
+  const label: Record<string, string> = { AG: "Vinous" };
   return (
     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-body font-bold border ${colors[source] || "bg-gray-800 text-gray-200 border-gray-600"}`}>
-      {source} {score}
+      {label[source] || source} {score}
     </span>
   );
 }
@@ -205,6 +225,7 @@ export default function PromotionPage() {
       promoId === "weekly" ? "This Week's Picks · 本週精選"
       : promoId === "winenow2026" ? (w as any).brand || "Other"
       : promoId === "realm2026" ? realmSeries(w.name)
+      : promoId === "italia1990s" ? italiaGroup((w as any).region)
       : (w as any).region || "Other";
     if (!byGroup[key]) byGroup[key] = [];
     byGroup[key].push(w);
@@ -213,6 +234,13 @@ export default function PromotionPage() {
   if (promoId === "realm2026") {
     Object.values(byGroup).forEach(list =>
       list.sort((a, b) => Number((b as any).vintage) - Number((a as any).vintage) || b.price - a.price)
+    );
+  }
+
+  // 1990s Italia: oldest vintage first inside each region
+  if (promoId === "italia1990s") {
+    Object.values(byGroup).forEach(list =>
+      list.sort((a, b) => Number((a as any).vintage) - Number((b as any).vintage) || a.price - b.price)
     );
   }
 
@@ -225,6 +253,8 @@ export default function PromotionPage() {
   // Region order for Bordeaux
   const regionOrder = promoId === "realm2026"
     ? REALM_SERIES_ORDER
+    : promoId === "italia1990s"
+    ? ITALIA_GROUPS
     : ["Saint-Estèphe", "Pessac-Léognan", "Saint-Julien", "Margaux", "Pomerol", "Pauillac", "Bordeaux"];
   const sortedGroups = Object.keys(byGroup).sort((a, b) => {
     const ia = regionOrder.indexOf(a), ib = regionOrder.indexOf(b);

@@ -4021,5 +4021,460 @@
     "exclusive": false,
     "image": "/bottle-shots/SPIRITS1015.png",
     "new_arrival": true
+  },
+  {
+    "id": "PLSBRA1996",
+    "name": "Paolo Scavino Barolo Rocche dell'Annunziata Riserva 1996",
+    "brand": "Paolo Scavino",
+    "country": "Italy",
+    "region": "Barolo, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1996",
+    "size": "750ml",
+    "price": 2100,
+    "price_display": "HK$2,100",
+    "tasting_note": "Darker, more masculine side of Rocche: a deep, brooding Barolo with notes of smoke, tar, licorice and dark fruit. Just starting to show tertiary nuances, promising immensely rewarding drinking for years to come. Source: Wine Advocate",
+    "promo_price": 1920,
+    "image_url": "/bottle-shots/PLSBRA1996.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 95,
+        "maxScore": 100
+      },
+      {
+        "source": "AG",
+        "score": 95,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "PLSBRA1997",
+    "name": "Paolo Scavino Barolo Rocche dell'Annunziata Riserva 1997",
+    "brand": "Paolo Scavino",
+    "country": "Italy",
+    "region": "Barolo, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1997",
+    "size": "750ml",
+    "price": 2200,
+    "price_display": "HK$2,200",
+    "tasting_note": "Amazing perfume of roasted nuts, cedar, Provencal herbs, black cherry jam, rose petals, vanilla and meat. Fabulously concentrated with multiple flavour dimensions and a texture that swells in the mouth. Full-bodied, seamless and compelling. Source: Wine Advocate",
+    "promo_price": 1980,
+    "image_url": "/bottle-shots/PLSBRA1997.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 97,
+        "maxScore": 100
+      },
+      {
+        "source": "AG",
+        "score": 93,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "PLSBRA1998",
+    "name": "Paolo Scavino Barolo Rocche dell'Annunziata Riserva 1998",
+    "brand": "Paolo Scavino",
+    "country": "Italy",
+    "region": "Barolo, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1998",
+    "size": "750ml",
+    "price": 2250,
+    "price_display": "HK$2,250",
+    "tasting_note": "Supreme elegance. Open, perfumed nose typical of Rocche with a core of sweet cherry fruit on a medium-bodied frame, outstanding length and fine, silky tannins. Anisette, rose petal, iris and red fruit, minty and lingering on the close. Source: Vinous (Antonio Galloni), Wine Advocate",
+    "promo_price": 2020,
+    "image_url": "/bottle-shots/PLSBRA1998.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 93,
+        "maxScore": 100
+      },
+      {
+        "source": "AG",
+        "score": 94,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "LCSBRC1998",
+    "name": "Luciano Sandrone Cannubi Boschis Barolo 1998",
+    "brand": "Luciano Sandrone",
+    "country": "Italy",
+    "region": "Barolo, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1998",
+    "size": "750ml",
+    "price": 2100,
+    "price_display": "HK$2,100",
+    "tasting_note": "Layers of perfumed dark fruit flow effortlessly from the glass with wonderful depth and purity. Long, intensely harmonious personality and a refined, aristocratic finish. Source: Vinous (Antonio Galloni)",
+    "promo_price": 1875,
+    "image_url": "/bottle-shots/LCSBRC1998.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "AG",
+        "score": 94,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "CLBRCM1998",
+    "name": "Domenico Clerico Barolo Ciabot Mentin Ginestra 1998",
+    "brand": "Domenico Clerico",
+    "country": "Italy",
+    "region": "Barolo, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1998",
+    "size": "750ml",
+    "price": 1980,
+    "price_display": "HK$1,980",
+    "tasting_note": "One of the most full-throttle wines of the vintage. Deeply coloured, with tons of mineral-infused dark fruit, French oak and menthol. Authoritative, firm and tannic, a Barolo that is not for the timid. Source: Vinous (Antonio Galloni)",
+    "promo_price": 1790,
+    "image_url": "/bottle-shots/CLBRCM1998.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 93,
+        "maxScore": 100
+      },
+      {
+        "source": "AG",
+        "score": 92,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "PLSBRCB1998",
+    "name": "Paolo Scavino Barolo Carobric 1998",
+    "brand": "Paolo Scavino",
+    "country": "Italy",
+    "region": "Barolo, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1998",
+    "size": "750ml",
+    "price": 850,
+    "price_display": "HK$850",
+    "tasting_note": "A beautiful middle ground: super-ripe fruit, chocolate and toasted oak flavours with a deeply brooding personality, great length and well-integrated tannins. One of the favourite Scavino vintages for current drinking. Source: Vinous (Antonio Galloni)",
+    "promo_price": 770,
+    "image_url": "/bottle-shots/PLSBRCB1998.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "AG",
+        "score": 91,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "LGPBRH1997",
+    "name": "Luigi Pira Barolo Margheria 1997",
+    "brand": "Luigi Pira",
+    "country": "Italy",
+    "region": "Barolo, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1997",
+    "size": "750ml",
+    "price": 1100,
+    "price_display": "HK$1,100",
+    "tasting_note": "More structured and delineated effort. Notes of kirsch liqueur, dried flowers, rose petals, licorice, soy, leather and tobacco with seaweed, chocolate and red/black fruits. Sensationally concentrated, full-bodied and powerful with firm tannin. Source: Wine Advocate",
+    "promo_price": 980,
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 92,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "LSPTBCG1999",
+    "name": "La Spinetta Barbaresco Vigneto Gallina 1999",
+    "brand": "La Spinetta",
+    "country": "Italy",
+    "region": "Barbaresco, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1999",
+    "size": "750ml",
+    "price": 1490,
+    "price_display": "HK$1,490",
+    "tasting_note": "Aged beautifully. Dark cherries, plums, smoke, tobacco, incense and mocha woven together, with the firm structure Gallina gains in bottle. An eye-opening wine. Source: Vinous (Antonio Galloni)",
+    "promo_price": 1340,
+    "image_url": "/bottle-shots/LSPTBCG1999.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "AG",
+        "score": 94,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "PDCBCRG1993M",
+    "name": "Poderi Colla Tenuta Roncaglia Barbaresco 1993 (1.5L)",
+    "brand": "Poderi Colla",
+    "country": "Italy",
+    "region": "Barbaresco, Piedmont",
+    "type": "Red",
+    "grape": "Nebbiolo",
+    "vintage": "1993",
+    "size": "1500ml",
+    "price": 1850,
+    "price_display": "HK$1,850",
+    "promo_price": 1650,
+    "image_url": "/bottle-shots/PDCBCRG1993M.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "CTLRPVA1999",
+    "name": "Castello dei Rampolla Vigna d'Alceo 1999",
+    "brand": "Castello dei Rampolla",
+    "country": "Italy",
+    "region": "Toscana IGT, Tuscany",
+    "type": "Red",
+    "grape": "Cabernet Sauvignon, Sangiovese",
+    "vintage": "1999",
+    "size": "750ml",
+    "price": 1750,
+    "price_display": "HK$1,750",
+    "tasting_note": "85% Cabernet Sauvignon, 15% Sangiovese. Exceptionally provocative nose of liquid minerals, graphite, plums, creme de cassis and cherry liqueur. Fabulously concentrated yet light on its feet, medium to full-bodied with sweet tannin and layer upon layer of flavour. A towering, majestic wine with a huge, explosive finish of black cherries, plums, smoke and licorice. Source: Wine Advocate, Vinous",
+    "promo_price": 1580,
+    "image_url": "/bottle-shots/CTLRPVA1999.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 99,
+        "maxScore": 100
+      },
+      {
+        "source": "AG",
+        "score": 97,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "PUPSF1997",
+    "name": "Fattoria Le Pupille Saffredi 1997",
+    "brand": "Fattoria Le Pupille",
+    "country": "Italy",
+    "region": "Maremma, Tuscany",
+    "type": "Red",
+    "grape": "Cabernet Sauvignon, Merlot, Alicante",
+    "vintage": "1997",
+    "size": "750ml",
+    "price": 1450,
+    "price_display": "HK$1,450",
+    "tasting_note": "55% Cabernet Sauvignon, 30% Merlot, 15% Alicante (producer). Toasty, smoky nose of cassis, flowers and licorice. Richly concentrated with multiple dimensions, outstanding symmetry and purity, and a long finish. Source: Wine Advocate",
+    "promo_price": 1310,
+    "image_url": "/bottle-shots/PUPSF1997.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 96,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "PUPSF1995",
+    "name": "Fattoria Le Pupille Saffredi 1995",
+    "brand": "Fattoria Le Pupille",
+    "country": "Italy",
+    "region": "Maremma, Tuscany",
+    "type": "Red",
+    "grape": "Cabernet Sauvignon, Merlot, Alicante",
+    "vintage": "1995",
+    "size": "750ml",
+    "price": 820,
+    "price_display": "HK$820",
+    "tasting_note": "63% Cabernet Sauvignon, 25% Merlot, 12% Alicante (producer). Medium to full-bodied with sweet cranberry and black cherry fruit, tobacco and pain grille notes. Excellent concentration, sweet tannin and an elegant, concentrated texture. Source: Wine Advocate",
+    "promo_price": 740,
+    "image_url": "/bottle-shots/PUPSF1995.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 90,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "PMLBM1997",
+    "name": "Sassetti Livio Pertimali Brunello di Montalcino 1997",
+    "brand": "Sassetti Livio Pertimali",
+    "country": "Italy",
+    "region": "Brunello di Montalcino, Tuscany",
+    "type": "Red",
+    "grape": "Sangiovese",
+    "vintage": "1997",
+    "size": "750ml",
+    "price": 1450,
+    "price_display": "HK$1,450",
+    "tasting_note": "Staggering aromatic fireworks: dried Provencal herbs, roasted meats, soy, spice box, asphalt, truffles and black fruits, with new saddle leather. Opulently textured, full-bodied and gorgeously pure, with concentrated, long, intense flavours. Source: Wine Advocate",
+    "promo_price": 1300,
+    "remark": "Jancis Robinson 16.5",
+    "image_url": "/bottle-shots/PMLBM1997.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WA",
+        "score": 96,
+        "maxScore": 100
+      },
+      {
+        "source": "AG",
+        "score": 92,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "CSTSSNL1999",
+    "name": "I Sodi di San Niccolo 1999",
+    "brand": "Castellare di Castellina",
+    "country": "Italy",
+    "region": "Colli della Toscana Centrale IGT, Tuscany",
+    "type": "Red",
+    "grape": "Sangiovese, Malvasia Nera",
+    "vintage": "1999",
+    "size": "750ml",
+    "price": 950,
+    "price_display": "HK$950",
+    "tasting_note": "Sangioveto-based (85-90%) with 10-15% Malvasia Nera. Classically styled nose of tart red fruits, floral notes, barnyard and herbs. Velvety and balanced on the palate with fresh, focused red fruits, cedar and soft herbal notes, finishing with pure spicy red fruit. Source: Eric Guido",
+    "promo_price": 850,
+    "status": "In Stock",
+    "exclusive": false,
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "FONTSPI1996",
+    "name": "Mazzei Castello di Fonterutoli Siepi 1996",
+    "brand": "Mazzei Castello di Fonterutoli",
+    "country": "Italy",
+    "region": "Toscana IGT, Tuscany",
+    "type": "Red",
+    "grape": "Sangiovese, Merlot",
+    "vintage": "1996",
+    "size": "750ml",
+    "price": 868,
+    "price_display": "HK$868",
+    "tasting_note": "Gorgeous red, with beautiful crushed raspberry and currant and a hint of spice. Full-bodied, with a solid core of fruit and polished tannins. Super finish. Source: Wine Spectator (Nov 1999, 90 pts)",
+    "promo_price": 780,
+    "image_url": "/bottle-shots/FONTSPI1996.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "ratings": [
+      {
+        "source": "WS",
+        "score": 90,
+        "maxScore": 100
+      }
+    ],
+    "promotions": [
+      "italia1990s"
+    ]
+  },
+  {
+    "id": "RDKNM1990",
+    "name": "Radikon Merlot 1990",
+    "brand": "Radikon",
+    "country": "Italy",
+    "region": "Collio, Friuli-Venezia Giulia",
+    "type": "Red",
+    "grape": "Merlot",
+    "vintage": "1990",
+    "size": "750ml",
+    "price": 1995,
+    "price_display": "HK$1,995",
+    "tasting_note": "Dense fruit and freshness, described as \"as good as it gets from the Collio\". Source: Mesubim (blog)",
+    "promo_price": 1795,
+    "image_url": "/bottle-shots/RDKNM1990.png",
+    "status": "In Stock",
+    "exclusive": false,
+    "promotions": [
+      "italia1990s"
+    ]
   }
 ]

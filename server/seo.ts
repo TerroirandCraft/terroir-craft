@@ -33,6 +33,10 @@ const PROMO_META: Record<string, { title: string; desc: string }> = {
     title: "Weekly Offer 每週精選優惠 | Terroir & Craft HK",
     desc: "每週精選特價酒款，購買指定酒款滿 HK$1,500 即送 Château Lascombes 2017。Weekly wine specials from Terroir & Craft Hong Kong.",
   },
+  italia1990s: {
+    title: "1990s Italia 意大利陳年酒節 | Terroir & Craft HK",
+    desc: "16 款 1990 至 1999 年意大利陳年紅酒：Barolo、Barbaresco、Brunello 及 Super Tuscan，酒齡 27 至 36 年，網上特價。Cellar-aged Italian reds from Terroir & Craft Hong Kong.",
+  },
   saintcosme2024: {
     title: "Château de Saint Cosme 2024 Exclusive Offer | Terroir & Craft HK",
     desc: "Château de Saint Cosme Gigondas and Rhône 2024 vintage exclusive offer in Hong Kong, including Hominis Fides.",
