@@ -71,6 +71,12 @@ export default function Layout({ children }: { children: ReactNode }) {
   const promoRef = useRef<HTMLDivElement>(null);
   const promoList = Object.values(PROMOTIONS).filter((p) => !p.hidden);
 
+  // Always collapse the mobile menu (and promo dropdown) after any route change
+  useEffect(() => {
+    setMenuOpen(false);
+    setPromoOpen(false);
+  }, [location]);
+
   // Dark mode toggle — reads system preference, no localStorage
   // Default: always light mode (day mode) regardless of OS setting
   const [darkMode, setDarkMode] = useState(false);
@@ -216,7 +222,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="md:hidden border-t border-border bg-background px-4 py-3 flex flex-col gap-1">
+          <div className="md:hidden border-t border-border bg-background px-4 py-3 flex flex-col gap-1 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain">
             {navLinks.map(link => (
               <Link key={link.href} href={link.href} asChild>
                 <a
@@ -230,6 +236,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                         : "text-foreground hover:bg-muted"
                   }`}
                   onClick={() => setMenuOpen(false)}
+                  onClickCapture={() => setMenuOpen(false)}
                 >
                   <span>{link.label}</span>
                   <span className={`text-xs ${link.isGold ? "text-amber-500/60" : "text-muted-foreground"}`}>{link.labelZh}</span>
@@ -242,6 +249,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <a
                   className="flex items-center justify-between px-4 py-3 rounded-md text-sm font-medium transition-colors text-red-600/90 hover:bg-red-500/8 font-semibold"
                   onClick={() => setMenuOpen(false)}
+                  onClickCapture={() => setMenuOpen(false)}
                 >
                   <span className="flex items-center gap-2"><Tag className="w-3.5 h-3.5" />{promo.title}</span>
                   <span className="text-xs text-red-400/60">限時優惠</span>
@@ -257,6 +265,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                     : "text-foreground hover:bg-muted"
                 }`}
                 onClick={() => setMenuOpen(false)}
+                  onClickCapture={() => setMenuOpen(false)}
               >
                 <span>{isLoggedIn ? member?.name : "Login / Register"}</span>
                 <span className="text-xs text-muted-foreground">{isLoggedIn ? `${member?.points} pts` : "會員"}</span>
