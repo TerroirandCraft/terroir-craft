@@ -17,6 +17,21 @@ import { useState, useEffect, useCallback, useRef } from "react";
 // Edit this array to change hero content — no code changes needed
 const HERO_SLIDES = [
   {
+    id: "italia1990s",
+    bg: `${API_BASE}/italia1990s-desktop.jpg?v=3`,
+    bgMobile: `${API_BASE}/italia1990s-mobile.jpg?v=2`,
+    overlay: "rgba(0,0,0,0)",
+    eyebrow: "",
+    heading: "",
+    body: "",
+    cta1: { label: "1990s Italia 意大利陳年酒節", href: "/promotions/italia1990s" },
+    cta2: null,
+    imageOnly: true,
+    heroClass: "hero-weekly",
+    bgSize: "contain",
+    bgColor: "#1a0509",
+  },
+  {
     id: "js100",
     bg: `${API_BASE}/js100-desktop.jpg?v=4`,
     bgMobile: `${API_BASE}/js100-mobile.jpg?v=4`,
@@ -86,17 +101,6 @@ const HERO_SLIDES = [
     cta1: { label: "Discover the Domaine", href: "/brands/Ch%C3%A2teau%20de%20Saint%20Cosme" },
     cta2: null,
     accentColor: "#C8391A",
-  },
-  {
-    id: "staffpicks",
-    bg: "https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=1600&q=80&auto=format&fit=crop",
-    overlay: "linear-gradient(100deg, rgba(10,15,25,0.90) 0%, rgba(10,15,25,0.62) 55%, rgba(10,15,25,0.20) 100%)",
-    eyebrow: "Our Team's Favourites",
-    eyebrowColor: "#c9a05a",
-    heading: "Staff Picks\nHandpicked for\nyou this season.",
-    body: "Our team tastes hundreds of wines so you don't have to. These are the bottles we're most excited about right now.",
-    cta1: { label: "See Staff Picks", href: "/wines" },
-    cta2: null,
   },
 ];
 
