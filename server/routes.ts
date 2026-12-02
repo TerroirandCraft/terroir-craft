@@ -1277,5 +1277,42 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Admin members CSV export (opens directly in Excel / Google Sheets, UTF-8 with BOM)
+  app.get("/api/admin/members.csv", async (req, res) => {
+    // Member PII: requires ADMIN_SECRET to be set in the environment (no built-in fallback)
+    const expected = process.env.ADMIN_SECRET;
+    if (!expected) return res.status(503).json({ error: "ADMIN_SECRET is not configured" });
+    const secret = req.headers["x-admin-secret"] || req.query.secret;
+    if (secret !== expected) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+    try {
+      const result = await db.execute(sql`
+        SELECT id, name, email, phone, tier, points, address, district,
+               bonus_newsletter, bonus_ig, bonus_facebook, bonus_first_order, created_at
+        FROM members ORDER BY created_at DESC
+      `);
+      const cols = ["id","name","email","phone","tier","points","address","district",
+        "bonus_newsletter","bonus_ig","bonus_facebook","bonus_first_order","created_at"];
+      const esc = (v: any) => {
+        if (v === null || v === undefined) return "";
+        let t = String(v);
+        // neutralise spreadsheet formula injection
+        if (/^[=+\-@]/.test(t) && !/^\+?\d[\d\s-]*$/.test(t)) t = "'" + t;
+        return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+      };
+      const lines = [cols.join(",")].concat(
+        (result.rows as any[]).map(r => cols.map(c => esc(r[c])).join(","))
+      );
+      const stamp = new Date().toISOString().slice(0, 10);
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      res.setHeader("Content-Disposition", `attachment; filename="TC-members-${stamp}.csv"`);
+      res.send("\uFEFF" + lines.join("\r\n"));
+    } catch (err) {
+      console.error("[admin/members.csv] DB error:", err);
+      res.status(500).json({ error: "Failed to export members", detail: String(err) });
+    }
+  });
+
   return httpServer;
 }
