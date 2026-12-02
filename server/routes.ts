@@ -7,6 +7,7 @@ import type { Product } from "@shared/schema";
 import crypto from "crypto";
 import { readFileSync } from "fs";
 import { join } from "path";
+import { syncMembersToSheet, lastMemberSync, startMemberSyncSchedule } from "./memberSync";
 import { getStockMap, appendMember, initMembersSheet, checkStockAvailability } from "./googleSheets";
 import { storeResetToken, consumeResetToken } from "./storage"; // now async (PostgreSQL)
 import { sendPasswordResetEmail, sendEventRegistration } from "./email";
@@ -101,6 +102,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   // Init Google Sheets headers on startup
   initMembersSheet().catch(console.error);
+  startMemberSyncSchedule();
 
   // ── Stock API ────────────────────────────────────────────────────────────
   app.get("/api/stock", async (_req, res) => {
@@ -1274,6 +1276,20 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (err) {
       console.error("[admin/members] DB error:", err);
       res.status(500).json({ error: "Failed to fetch members", detail: String(err) });
+    }
+  });
+
+  // Manually trigger the member -> Google Sheet sync (also runs automatically every day 03:00 HKT)
+  app.all("/api/admin/members/sync", async (req, res) => {
+    const expected = process.env.ADMIN_SECRET;
+    if (!expected) return res.status(503).json({ error: "ADMIN_SECRET is not configured" });
+    const secret = req.headers["x-admin-secret"] || req.query.secret;
+    if (secret !== expected) return res.status(401).json({ error: "Unauthorized" });
+    try {
+      const r = await syncMembersToSheet();
+      res.json({ ok: true, rows: r.rows, last: lastMemberSync });
+    } catch (err) {
+      res.status(500).json({ ok: false, error: String(err), last: lastMemberSync });
     }
   });
 

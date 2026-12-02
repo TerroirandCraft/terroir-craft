@@ -1,7 +1,7 @@
 import { google } from "googleapis";
 
 // ── Credentials from environment variable ─────────────────────────────────
-function getAuth() {
+export function getAuth() {
   const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
   if (!raw) throw new Error("GOOGLE_SERVICE_ACCOUNT_JSON env var not set");
   const creds = JSON.parse(raw);
