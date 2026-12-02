@@ -22,6 +22,16 @@ export const PROMOTIONS: Record<string, {
   heroGradient: string;
   accentColor: string;
 }> = {
+  // NOTE: newest promotion goes FIRST — this order drives the Promotions dropdown / mobile menu
+  italia1990s: {
+    id: "italia1990s",
+    title: "1990s ITALIA",
+    subtitle: "意大利陳年酒節 · Italian Cellar Selection 1990–1999",
+    description: "16 cellar-aged Italian reds from 1990 to 1999 — Barolo and Barbaresco from Piedmont, Brunello and Super Tuscans from Tuscany, plus a 1990 Merlot from Collio. Bottles aged 27 to 36 years, with scores up to 99 from The Wine Advocate. 搵番支你出世嗰年嘅酒。",
+    tag: "Cellar-Aged · Exclusive Offer",
+    heroGradient: "linear-gradient(135deg, hsl(350,70%,9%) 0%, hsl(355,62%,16%) 45%, hsl(30,35%,12%) 100%)",
+    accentColor: "hsl(42, 70%, 60%)",
+  },
   weekly: {
     id: "weekly",
     title: "WEEKLY OFFER",
@@ -48,15 +58,6 @@ export const PROMOTIONS: Record<string, {
     tag: "Winenow Fair 2026",
     heroGradient: "linear-gradient(135deg, hsl(220,60%,10%) 0%, hsl(200,40%,14%) 40%, hsl(220,55%,18%) 100%)",
     accentColor: "hsl(48, 90%, 58%)",
-  },
-  italia1990s: {
-    id: "italia1990s",
-    title: "1990s ITALIA",
-    subtitle: "意大利陳年酒節 · Italian Cellar Selection 1990–1999",
-    description: "16 cellar-aged Italian reds from 1990 to 1999 — Barolo and Barbaresco from Piedmont, Brunello and Super Tuscans from Tuscany, plus a 1990 Merlot from Collio. Bottles aged 27 to 36 years, with scores up to 99 from The Wine Advocate. 搵番支你出世嗰年嘅酒。",
-    tag: "Cellar-Aged · Exclusive Offer",
-    heroGradient: "linear-gradient(135deg, hsl(350,70%,9%) 0%, hsl(355,62%,16%) 45%, hsl(30,35%,12%) 100%)",
-    accentColor: "hsl(42, 70%, 60%)",
   },
   realm2026: {
     id: "realm2026",
