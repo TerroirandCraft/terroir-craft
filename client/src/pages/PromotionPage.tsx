@@ -8,7 +8,7 @@ import type { Product } from "@/lib/products";
 import { formatPrice } from "@/lib/products";
 import { useCart } from "@/components/CartContext";
 import { useToast } from "@/hooks/use-toast";
-import { API_BASE } from "@/lib/queryClient";
+import { API_BASE, apiRequest } from "@/lib/queryClient";
 
 // ── Promotion definitions ─────────────────────────────────────────────────────
 export const PROMOTIONS: Record<string, {
@@ -23,6 +23,15 @@ export const PROMOTIONS: Record<string, {
   accentColor: string;
 }> = {
   // NOTE: newest promotion goes FIRST — this order drives the Promotions dropdown / mobile menu
+  realm2026: {
+    id: "realm2026",
+    title: "REALM CELLARS",
+    subtitle: "Napa Valley · Stags Leap District · Est. 2002",
+    description: "Craft and culture over cult. Nine Realm Cellars wines at exclusive Terroir & Craft offer prices — The Bard, The Moonracer, Houyi Vineyard and Farella Vineyard 2023 (James Suckling 100 pts), plus Precious Twin Rosé and Fidelio Sauvignon Blanc 2025. Scores up to 99 from Jeb Dunnuck and 98 from The Wine Advocate.",
+    tag: "New Arrivals · Exclusive Offer",
+    heroGradient: "linear-gradient(135deg, hsl(30,15%,6%) 0%, hsl(32,28%,11%) 45%, hsl(355,45%,14%) 100%)",
+    accentColor: "hsl(40, 65%, 55%)",
+  },
   italia1990s: {
     id: "italia1990s",
     title: "1990s ITALIA",
@@ -58,16 +67,6 @@ export const PROMOTIONS: Record<string, {
     tag: "Winenow Fair 2026",
     heroGradient: "linear-gradient(135deg, hsl(220,60%,10%) 0%, hsl(200,40%,14%) 40%, hsl(220,55%,18%) 100%)",
     accentColor: "hsl(48, 90%, 58%)",
-  },
-  realm2026: {
-    id: "realm2026",
-    hidden: true, // set to false (and restore promo prices, see server/realm-promo-backup.json) to relaunch at month end
-    title: "REALM CELLARS",
-    subtitle: "Napa Valley · Stags Leap District · Est. 2002",
-    description: "Craft and culture over cult. Realm Cellars' 2023 new arrivals — The Bard, Moonracer, Houyi Vineyard and Farella Vineyard, plus Fidelio Sauvignon Blanc 2025 — join the full range at exclusive Terroir & Craft offer prices. Scores up to 99 points from Jeb Dunnuck and 98 from The Wine Advocate.",
-    tag: "New Arrivals · Exclusive Offer",
-    heroGradient: "linear-gradient(135deg, hsl(30,15%,6%) 0%, hsl(32,28%,11%) 45%, hsl(355,45%,14%) 100%)",
-    accentColor: "hsl(40, 65%, 55%)",
   },
 };
 
@@ -122,6 +121,14 @@ function PromoWineCard({ product }: { product: Product }) {
   const { toast } = useToast();
   const savings = product.price - (product.promo_price ?? product.price);
   const savingsPct = Math.round((savings / product.price) * 100);
+
+  // Live stock from the Item Master Google Sheet (via /api/stock)
+  const { data: stockMap = {} } = useQuery<Record<string, "in_stock" | "out_of_stock">>({
+    queryKey: ["/api/stock"],
+    queryFn: () => apiRequest("GET", "/api/stock").then(r => r.json()),
+    staleTime: 15 * 60 * 1000,
+  });
+  const outOfStock = stockMap[product.id] === "out_of_stock";
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -191,13 +198,17 @@ function PromoWineCard({ product }: { product: Product }) {
                 <p className="font-display text-lg font-bold text-gray-900">{formatPrice(product.price)}</p>
               )}
             </div>
-            <Button
-              size="sm"
-              onClick={handleAdd}
-              className="bg-amber-600 hover:bg-amber-500 text-white h-8 px-3 text-xs font-body shrink-0"
-            >
-              <ShoppingCart className="w-3.5 h-3.5" />
-            </Button>
+            {outOfStock ? (
+              <span className="text-[10px] font-body text-gray-400 font-medium shrink-0">Out of Stock</span>
+            ) : (
+              <Button
+                size="sm"
+                onClick={handleAdd}
+                className="bg-amber-600 hover:bg-amber-500 text-white h-8 px-3 text-xs font-body shrink-0"
+              >
+                <ShoppingCart className="w-3.5 h-3.5" />
+              </Button>
+            )}
           </div>
         </div>
       </a>
@@ -311,6 +322,19 @@ export default function PromotionPage() {
             </div>
           </div>
         </>
+      ) : promoId === "realm2026" ? (
+        <div style={{ background: "#120d0a" }}>
+          <h1 className="sr-only">Realm Cellars 新貨到港 · 專屬優惠價</h1>
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={`${API_BASE}/realm2026-desktop.jpg?v=1`} />
+            <img
+              src={`${API_BASE}/realm2026-mobile.jpg?v=1`}
+              alt="Realm Cellars 新貨到港 · 專屬優惠價"
+              className="block w-full h-auto mx-auto"
+              style={{ maxWidth: 1920 }}
+            />
+          </picture>
+        </div>
       ) : promoId === "italia1990s" ? (
         <div style={{ background: "#1a0509" }}>
           <h1 className="sr-only">1990s Italia 意大利陳年酒節</h1>

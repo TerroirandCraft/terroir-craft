@@ -2206,7 +2206,11 @@
       }
     ],
     "exclusive": true,
-    "image": "/bottle-shots/TCUS-RC0122.png"
+    "image": "/bottle-shots/TCUS-RC0122.png",
+    "promo_price": 970,
+    "promotions": [
+      "realm2026"
+    ]
   },
   {
     "id": "TCUS-RC0223",
@@ -2227,7 +2231,11 @@
     "image": "/bottle-shots/TCUS-RC0223.png",
     "new_arrival": true,
     "promo_price": 398,
-    "promotion": "winenow2026"
+    "promotion": "winenow2026",
+    "promotions": [
+      "winenow2026",
+      "realm2026"
+    ]
   },
   {
     "id": "TCUS-RC0324",
@@ -2269,7 +2277,11 @@
       }
     ],
     "exclusive": true,
-    "image": "/bottle-shots/TCUS-RC0421.png"
+    "image": "/bottle-shots/TCUS-RC0421.png",
+    "promo_price": 1980,
+    "promotions": [
+      "realm2026"
+    ]
   },
   {
     "id": "TCUS-RC0421HF",
@@ -2341,7 +2353,11 @@
       }
     ],
     "exclusive": true,
-    "image": "/bottle-shots/TCUS-RC0721.png"
+    "image": "/bottle-shots/TCUS-RC0721.png",
+    "promo_price": 1780,
+    "promotions": [
+      "realm2026"
+    ]
   },
   {
     "id": "TCUS-RC0921",
@@ -3792,7 +3808,11 @@
     "size": "750ml",
     "price_display": "HK$1,400",
     "exclusive": true,
-    "new_arrival": true
+    "new_arrival": true,
+    "promo_price": 970,
+    "promotions": [
+      "realm2026"
+    ]
   },
   {
     "id": "TCUS-RC0325",
@@ -3810,7 +3830,11 @@
     "size": "750ml",
     "price_display": "HK$1,150",
     "exclusive": true,
-    "new_arrival": true
+    "new_arrival": true,
+    "promo_price": 880,
+    "promotions": [
+      "realm2026"
+    ]
   },
   {
     "id": "TCUS-RC0423",
@@ -3835,7 +3859,11 @@
     "size": "750ml",
     "price_display": "HK$3,080",
     "exclusive": true,
-    "new_arrival": true
+    "new_arrival": true,
+    "promo_price": 1980,
+    "promotions": [
+      "realm2026"
+    ]
   },
   {
     "id": "TCUS-RC0723",
@@ -3865,7 +3893,11 @@
     "price_display": "HK$2,850",
     "exclusive": true,
     "new_arrival": true,
-    "image": "/bottle-shots/TCUS-RC0723.png"
+    "image": "/bottle-shots/TCUS-RC0723.png",
+    "promo_price": 1780,
+    "promotions": [
+      "realm2026"
+    ]
   },
   {
     "id": "TCUS-RC0823",
@@ -3896,7 +3928,10 @@
     "price_display": "HK$2,650",
     "exclusive": true,
     "promo_price": 1730,
-    "new_arrival": true
+    "new_arrival": true,
+    "promotions": [
+      "realm2026"
+    ]
   },
   {
     "id": "SPIRITS2002",

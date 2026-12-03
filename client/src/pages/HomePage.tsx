@@ -33,8 +33,8 @@ const HERO_SLIDES = [
   },
   {
     id: "js100",
-    bg: `${API_BASE}/js100-desktop.jpg?v=4`,
-    bgMobile: `${API_BASE}/js100-mobile.jpg?v=4`,
+    bg: `${API_BASE}/js100-desktop.jpg?v=5`,
+    bgMobile: `${API_BASE}/js100-mobile.jpg?v=5`,
     overlay: "rgba(0,0,0,0)",
     eyebrow: "",
     heading: "",
@@ -45,6 +45,10 @@ const HERO_SLIDES = [
     heroClass: "hero-weekly",
     bgSize: "contain",
     bgColor: "#09090b",
+    // "更多 Realm Cellars 優惠等緊你 →" hotspot (% of image) -> Realm promotion page
+    moreHref: "/promotions/realm2026",
+    moreDesktop: { x: 51, y: 74, w: 28, h: 9 },
+    moreMobile: { x: 24, y: 80, w: 52, h: 8 },
   },
   {
     id: "weekly",
@@ -206,6 +210,23 @@ function HeroCarousel() {
           style={{ zIndex: 20 }}
           aria-label={slide.cta1.label}
         />
+      )}
+
+      {/* Secondary hotspot inside image-only banner (e.g. "更多優惠" text) */}
+      {(slide as any).moreHref && (
+        <>
+          <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 hidden lg:block pointer-events-none"
+            style={{ width: "min(100%, 1920px)", zIndex: 21 }}>
+            <Link href={(slide as any).moreHref} aria-label="更多 Realm Cellars 優惠"
+              className="absolute pointer-events-auto"
+              style={{ left: `${(slide as any).moreDesktop.x}%`, top: `${(slide as any).moreDesktop.y}%`, width: `${(slide as any).moreDesktop.w}%`, height: `${(slide as any).moreDesktop.h}%` }} />
+          </div>
+          <div className="absolute inset-0 lg:hidden pointer-events-none" style={{ zIndex: 21 }}>
+            <Link href={(slide as any).moreHref} aria-label="更多 Realm Cellars 優惠"
+              className="absolute pointer-events-auto"
+              style={{ left: `${(slide as any).moreMobile.x}%`, top: `${(slide as any).moreMobile.y}%`, width: `${(slide as any).moreMobile.w}%`, height: `${(slide as any).moreMobile.h}%` }} />
+          </div>
+        </>
       )}
 
       {/* Content */}
