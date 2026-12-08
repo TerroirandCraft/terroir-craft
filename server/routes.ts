@@ -1,3 +1,4 @@
+import { registerMerchantFeed } from "./merchantFeed";
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
@@ -103,6 +104,8 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Init Google Sheets headers on startup
   initMembersSheet().catch(console.error);
   startMemberSyncSchedule();
+
+  registerMerchantFeed(app);
 
   // ── Stock API ────────────────────────────────────────────────────────────
   app.get("/api/stock", async (_req, res) => {
