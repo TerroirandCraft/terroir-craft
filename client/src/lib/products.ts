@@ -31,6 +31,7 @@ export interface Product {
   tasting_note?: string;         // new field from Excel
   food_pairing?: string;
   image_url?: string;
+  extra_images?: string[];       // additional gallery images (e.g. flat label)
   // Rich product detail fields
   grape?: string;                // e.g. "Shiraz" (from Excel)
   grape_varietals?: string[];    // legacy array form

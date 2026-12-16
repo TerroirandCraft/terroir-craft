@@ -107,6 +107,7 @@ function MediaIcon({ type }: { type: MediaLink["type"] }) {
 export default function ProductPage() {
   const { id } = useParams<{ id: string }>();
   const [qty, setQty] = useState(1);
+  const [activeImg, setActiveImg] = useState(0);
   const [lens, setLens] = useState<{ x: number; y: number; bx: number; by: number; bw: number; bh: number } | null>(null);
   const { addToCart } = useCart();
   const { toast } = useToast();
@@ -152,6 +153,10 @@ export default function ProductPage() {
     );
   }
 
+  const gallery: string[] = [product.image_url, ...((product.extra_images as string[] | undefined) ?? [])].filter(Boolean) as string[];
+  const mainImg: string | undefined = gallery[activeImg] ?? product.image_url;
+  const mainSrc = mainImg ? (mainImg.startsWith('/') ? `${API_BASE}${mainImg}` : mainImg) : undefined;
+  const isExtra = activeImg > 0;
   const bottleColor = BOTTLE_COLORS[product.type] || "#6B2233";
   const brandInfo = BRAND_INFO[product.brand];
   const cleanName = product.name.replace(product.brand + " - ", "");
@@ -248,10 +253,10 @@ export default function ProductPage() {
 
           {/* Bottle image: always shown whole; hover shows a magnifier lens that follows the pointer */}
           <div
-            className="relative flex items-center justify-center bg-[hsl(30,15%,97%)] dark:bg-muted/30 rounded-2xl py-8 px-6 min-h-[520px] overflow-hidden"
-            style={{ cursor: product.image_url ? 'crosshair' : 'default' }}
+            className={`relative flex items-center justify-center bg-[hsl(30,15%,97%)] dark:bg-muted/30 rounded-2xl pt-8 px-6 min-h-[520px] overflow-hidden ${gallery.length > 1 ? "pb-24 min-h-[600px]" : "pb-8"}`}
+            style={{ cursor: mainImg ? 'crosshair' : 'default' }}
             onMouseMove={(e) => {
-              if (!product.image_url) return;
+              if (!mainImg) return;
               const box = e.currentTarget.getBoundingClientRect();
               const img = e.currentTarget.querySelector('img') as HTMLImageElement | null;
               if (!img || !img.naturalWidth) return;
@@ -271,28 +276,43 @@ export default function ProductPage() {
             }}
             onMouseLeave={() => setLens(null)}
           >
-            {product.image_url ? (
+            {mainSrc ? (
               <img
-                src={product.image_url?.startsWith('/') ? `${API_BASE}${product.image_url}` : product.image_url}
+                src={mainSrc}
                 alt={cleanName}
-                className="h-[460px] w-[220px] object-contain drop-shadow-xl"
+                className={isExtra ? "w-full max-h-[460px] object-contain drop-shadow-xl" : "h-[460px] w-[220px] object-contain drop-shadow-xl"}
               />
             ) : (
               <BottleSVG color={bottleColor} />
             )}
-            {lens && product.image_url && (
+            {lens && mainSrc && (
               <div
                 className="pointer-events-none absolute rounded-full border-2 border-white shadow-xl"
                 style={{
                   width: 150, height: 150,
                   left: lens.x - 75, top: lens.y - 75,
                   backgroundColor: 'hsl(30,15%,97%)',
-                  backgroundImage: `url(${product.image_url.startsWith('/') ? `${API_BASE}${product.image_url}` : product.image_url})`,
+                  backgroundImage: `url(${mainSrc})`,
                   backgroundRepeat: 'no-repeat',
                   backgroundSize: `${lens.bw * 2.6}px ${lens.bh * 2.6}px`,
                   backgroundPosition: `${75 - (lens.bx / 100) * lens.bw * 2.6}px ${75 - (lens.by / 100) * lens.bh * 2.6}px`,
                 }}
               />
+            )}
+            {gallery.length > 1 && (
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2" onMouseMove={(e) => e.stopPropagation()}>
+                {gallery.map((g, i) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => { setActiveImg(i); setLens(null); }}
+                    aria-label={i === 0 ? "Bottle" : "Label"}
+                    className={`h-14 w-14 rounded-md border bg-white overflow-hidden flex items-center justify-center ${i === activeImg ? 'border-[hsl(355,62%,28%)] ring-1 ring-[hsl(355,62%,28%)]' : 'border-border opacity-80 hover:opacity-100'}`}
+                  >
+                    <img src={g.startsWith('/') ? `${API_BASE}${g}` : g} alt="" className="h-full w-full object-contain" />
+                  </button>
+                ))}
+              </div>
             )}
           </div>
 

@@ -102,6 +102,27 @@
     "new_arrival": true
   },
   {
+    "id": "TCAU-MO0325-SP",
+    "name": "Mollydooker - The Boxer Shiraz Lion Rock Edition",
+    "brand": "Mollydooker",
+    "country": "Australia",
+    "region": "McLaren Vale",
+    "type": "Red",
+    "status": "Agency",
+    "size": "750ml",
+    "vintage": "2025",
+    "price": 260,
+    "price_display": "HK$260",
+    "grape": "Shiraz",
+    "tasting_note": "Generous flavours of fresh plum, mocha and liquorice, with black cherry and a touch of clove spice. Soft, plummy mouthfeel with well-measured tannins and slightly toasted oak, layered and lingering on the finish. Hong Kong exclusive Lion Rock Edition label celebrating the Lion Rock spirit. Source: Mollydooker producer notes (The Boxer)",
+    "exclusive": true,
+    "image_url": "/bottle-shots/TCAU-MO0325-SP.png",
+    "extra_images": [
+      "/bottle-shots/TCAU-MO0325-SP-label.webp"
+    ],
+    "new_arrival": true
+  },
+  {
     "id": "TCAU-MO0422",
     "name": "Mollydooker - Two Left Feet",
     "brand": "Mollydooker",
