@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { useParams, Link } from "wouter";
 import SeoHead from "@/components/SeoHead";
-import { productTitle, productMetaDesc } from "@/lib/slugs";
+import { productTitle, productMetaDesc, productName } from "@/lib/slugs";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest, API_BASE } from "@/lib/queryClient";
 import {
@@ -196,7 +196,7 @@ export default function ProductPage() {
   const jsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
-    name: `${product.brand} ${cleanName}${product.vintage ? ' ' + product.vintage : ''}`,
+    name: productName(product),
     image: ogImage ? [ogImage] : [],
     description: (product as any).tasting_note || (product as any).tasting_notes || seoDesc,
     brand: { "@type": "Brand", name: product.brand },
