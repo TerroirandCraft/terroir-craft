@@ -1,7 +1,8 @@
 // Server-side SEO: injects per-page <title>, meta, canonical, JSON-LD and crawlable
 // text/links into the SPA shell so search engines see real content without running JS.
 import { EVENTS } from "@shared/events";
-import { productTitle, productMetaDesc, brandTitle, productName } from "../client/src/lib/slugs";
+import { productTitle, productMetaDesc, brandTitle } from "../client/src/lib/slugs";
+import { productName } from "../client/src/lib/slugs";
 
 export const BASE_URL = "https://www.terroirandcraft.online";
 const SITE_NAME = "Terroir & Craft 天地人酒業";
