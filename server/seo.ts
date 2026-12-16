@@ -1,5 +1,6 @@
 // Server-side SEO: injects per-page <title>, meta, canonical, JSON-LD and crawlable
 // text/links into the SPA shell so search engines see real content without running JS.
+import { productName } from "../client/src/lib/slugs";
 import { EVENTS } from "@shared/events";
 import { productTitle, productMetaDesc, brandTitle } from "../client/src/lib/slugs";
 
@@ -84,7 +85,7 @@ function productJsonLd(p: any, url: string, image?: string) {
   return {
     "@context": "https://schema.org/",
     "@type": "Product",
-    name: `${p.brand} ${cleanName(p)}${p.vintage ? " " + p.vintage : ""}`,
+    name: productName(p),
     image: image ? [image] : [],
     description: p.tasting_note || p.tasting_notes || productMetaDesc({ ...p, price: num(p.price) }),
     brand: { "@type": "Brand", name: p.brand },

@@ -39,16 +39,44 @@ export function brandSlug(brand: string): string {
   return toSlug(brand);
 }
 
+/** Wine name without a leading brand ("Brand - Name" or "Brand Name"). */
+export function wineNameOnly(p: { brand: string; name: string }): string {
+  let n = String(p.name || '').trim();
+  if (n.includes(' - ')) n = n.split(' - ').slice(1).join(' - ').trim();
+  const b = String(p.brand || '').trim();
+  if (b && n.toLowerCase().startsWith(b.toLowerCase() + ' ')) n = n.slice(b.length + 1).trim();
+  return n;
+}
+
+/** " 2022" / " NV" suffix, empty when the name already contains it. */
+export function vintageSuffix(p: { name: string; vintage?: string | number | null }): string {
+  if (p.vintage === undefined || p.vintage === null || p.vintage === '') return '';
+  const v = String(p.vintage);
+  const name = String(p.name || '').toLowerCase();
+  const vl = v.toLowerCase();
+  let i = name.indexOf(vl);
+  while (i !== -1) {
+    const before = i === 0 ? '' : name[i - 1];
+    const after = name[i + vl.length] ?? '';
+    if (!/[0-9a-z]/.test(before) && !/[0-9a-z]/.test(after)) return '';
+    i = name.indexOf(vl, i + 1);
+  }
+  return ` ${v}`;
+}
+
+/** "Brand Wine Name Vintage" with brand and vintage once each. */
+export function productName(p: { brand: string; name: string; vintage?: string | number | null }): string {
+  return `${p.brand} ${wineNameOnly(p)}${vintageSuffix(p)}`.trim();
+}
+
 /** Build page title for a product */
 export function productTitle(p: {
   brand: string; name: string; vintage?: string;
   grape?: string; region?: string; ratings?: { source: string; score: number }[];
 }): string {
-  // Strip brand prefix from name if already there
-  const wineName = p.name.includes(' - ')
-    ? p.name.split(' - ').slice(1).join(' - ')
-    : p.name;
-  const vintage = p.vintage && p.vintage !== 'NV' ? ` ${p.vintage}` : p.vintage === 'NV' ? ' NV' : '';
+  // Brand and vintage appear once each, even when the name already has them
+  const wineName = wineNameOnly(p);
+  const vintage = vintageSuffix(p);
   const varietal = p.grape ? ` — ${p.grape}` : '';
   const region = p.region ? `, ${p.region}` : '';
   const topRating = p.ratings?.[0];
@@ -63,10 +91,8 @@ export function productMetaDesc(p: {
   ratings?: { source: string; score: number }[];
   price?: number;
 }): string {
-  const wineName = p.name.includes(' - ')
-    ? p.name.split(' - ').slice(1).join(' - ')
-    : p.name;
-  const vintage = p.vintage ? ` ${p.vintage}` : '';
+  const wineName = wineNameOnly(p);
+  const vintage = vintageSuffix(p);
   const region = p.region || p.country || '';
   const varietal = p.grape || '';
   const score = p.ratings?.[0] ? `, ${p.ratings[0].score}pts ${p.ratings[0].source}` : '';
