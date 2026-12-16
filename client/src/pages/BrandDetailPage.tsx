@@ -1,6 +1,6 @@
 import { useParams, Link } from "wouter";
 import SeoHead from "@/components/SeoHead";
-import { brandTitle } from "@/lib/slugs";
+import { brandTitle, brandMetaDesc } from "@/lib/slugs";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Globe, MapPin, Star, BookOpen, Download } from "lucide-react";
 import type { Product } from "@/lib/products";
@@ -105,8 +105,8 @@ export default function BrandDetailPage() {
 
 
   // SEO
-  const brandSeoTitle = brandTitle(actualBrand);
-  const brandSeoDesc = `${actualBrand} wines available in Hong Kong from Terroir & Craft — exclusive HK agency. Shop ${actualBrand} online with free delivery over HK$1,000.`;
+  const brandSeoTitle = brandTitle(actualBrand, brandProducts);
+  const brandSeoDesc = brandMetaDesc(actualBrand, brandProducts);
 
 
   return (

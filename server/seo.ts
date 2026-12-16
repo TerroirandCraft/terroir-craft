@@ -2,7 +2,7 @@
 // text/links into the SPA shell so search engines see real content without running JS.
 import { productName } from "../client/src/lib/slugs";
 import { EVENTS } from "@shared/events";
-import { productTitle, productMetaDesc, brandTitle } from "../client/src/lib/slugs";
+import { productTitle, productMetaDesc, brandTitle, brandMetaDesc, isExclusiveBrand } from "../client/src/lib/slugs";
 
 export const BASE_URL = "https://www.terroirandcraft.online";
 const SITE_NAME = "Terroir & Craft 天地人酒業";
@@ -143,7 +143,7 @@ export function buildPage(urlPath: string, query: Record<string, any>, products:
   const uniq = (a: any[]) => Array.from(new Set(a.filter(Boolean).map(String)));
   const brandIntro = (brand: string, list: any[]) => {
     const regions = uniq(list.map((p) => p.region)), countries = uniq(list.map((p) => p.country)), types = uniq(list.map((p) => p.type)), grapes = uniq(list.map((p) => p.grape));
-    return `<p>${esc(brand)}${countries.length ? ` is a producer from ${esc(countries.join(", "))}${regions.length ? ` (${esc(regions.join(", "))})` : ""}` : ""} represented in Hong Kong and Macau by Terroir & Craft 天地人酒業. ` +
+    return `<p>${esc(brand)}${countries.length ? ` is a producer from ${esc(countries.join(", "))}${regions.length ? ` (${esc(regions.join(", "))})` : ""}` : ""} ${isExclusiveBrand(list) ? "represented exclusively in Hong Kong and Macau by" : "available in Hong Kong and Macau from"} Terroir & Craft 天地人酒業. ` +
       `${list.length} ${list.length === 1 ? "wine is" : "wines are"} currently available to order online${types.length ? `: ${esc(types.join(", "))}` : ""}${grapes.length ? `, made from ${esc(grapes.join(", "))}` : ""}. ` +
       `Free delivery over HK$1,000 in Hong Kong and HK$2,500 in Macau.</p>`;
   };
@@ -197,8 +197,8 @@ export function buildPage(urlPath: string, query: Record<string, any>, products:
         bodyHtml: `<h1>Brand not found</h1><p>${link("/brands", "All brands")}</p>` };
     }
     return {
-      status: 200, title: brandTitle(brand),
-      description: `${brand} wines available in Hong Kong from Terroir & Craft — exclusive HK agency. Shop ${brand} online with free delivery over HK$1,000.`,
+      status: 200, title: brandTitle(brand, list),
+      description: brandMetaDesc(brand, list),
       canonical: `${BASE_URL}/brands/${encodeURIComponent(brand)}`,
       bodyHtml: `<h1>${esc(brand)} — Hong Kong</h1>${brandIntro(brand, list)}${list.length ? brandDetails(list) : ""}<p>${link("/brands", "All brands")}</p>`,
     };
