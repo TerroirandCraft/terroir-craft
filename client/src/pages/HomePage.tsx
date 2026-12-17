@@ -9,6 +9,7 @@ import { ArrowRight, Bot, Globe, Star, Package, ChevronRight, Instagram, Faceboo
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import WineCard from "@/components/WineCard";
+import { ChristmasGarland, ChristmasSnowBank, ChristmasSnow, isChristmasSeason } from "@/components/Christmas";
 import type { Product } from "@/lib/products";
 import { BRAND_INFO } from "@/lib/products";
 import { useState, useEffect, useCallback, useRef } from "react";
@@ -300,6 +301,9 @@ function HeroCarousel() {
         style={{ background: "rgba(0,0,0,0.35)", color: "white" }}>
         <ChevronRight className="w-5 h-5" />
       </button>
+
+      {/* Christmas garland (auto: 1 Dec – 5 Jan HK time) */}
+      {isChristmasSeason() && <><ChristmasGarland /><ChristmasSnowBank /></>}
 
       {/* Dot indicators */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
@@ -612,6 +616,7 @@ export default function HomePage() {
       {/* ─── HERO ─── */}
       {/* ─── HERO CAROUSEL ────────────────────────────────────────────── */}
       <HeroCarousel />
+      {isChristmasSeason() && <ChristmasSnow />}
 
       {/* ─── AI SOMMELIER CTA ─── */}
       <section className="py-20 bg-background">

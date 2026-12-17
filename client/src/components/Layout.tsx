@@ -5,6 +5,7 @@ import { PROMOTIONS } from "@/pages/PromotionPage";
 import { useCart } from "./CartContext";
 import { useAuth } from "./AuthContext";
 import tcLogo from "@/assets/tc-logo.jpg";
+import { ChristmasHat, isChristmasSeason } from "@/components/Christmas";
 
 // Full text shown on desktop; short version on mobile (never wraps)
 const BANNER_MESSAGES = [
@@ -95,11 +96,14 @@ export default function Layout({ children }: { children: ReactNode }) {
           {/* Logo */}
           <Link href="/" asChild>
             <a className="flex items-center gap-3 shrink-0">
-              <img
-                src={tcLogo}
-                alt="Terroir & Craft 天地人酒業"
-                className="h-11 xl:h-14 w-auto object-contain"
-              />
+              <span className="relative inline-flex">
+                <img
+                  src={tcLogo}
+                  alt="Terroir & Craft 天地人酒業"
+                  className="h-11 xl:h-14 w-auto object-contain"
+                />
+                {isChristmasSeason() && <ChristmasHat />}
+              </span>
             </a>
           </Link>
 
