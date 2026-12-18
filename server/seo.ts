@@ -2,7 +2,7 @@
 // text/links into the SPA shell so search engines see real content without running JS.
 import { productName } from "../client/src/lib/slugs";
 import { EVENTS } from "@shared/events";
-import { productTitle, productMetaDesc, brandTitle, brandMetaDesc, isExclusiveBrand } from "../client/src/lib/slugs";
+import { productTitle, productMetaDesc, brandTitle, brandMetaDesc, isExclusiveBrand, isPromoOnlyItem } from "../client/src/lib/slugs";
 
 export const BASE_URL = "https://www.terroirandcraft.online";
 const SITE_NAME = "Terroir & Craft 天地人酒業";
@@ -137,7 +137,7 @@ export function buildPage(urlPath: string, query: Record<string, any>, products:
   }
 
   const wines = products.filter((p) => p.type !== "Whisky" && p.type !== "Gin" && p.type !== "Makgeolli" && p.type !== "Supplement");
-  const brands = Array.from(new Set(products.map((p) => p.brand))).sort();
+  const brands = Array.from(new Set(products.filter((p) => !isPromoOnlyItem(p)).map((p) => p.brand))).sort();
   const productList = (list: any[]) =>
     `<ul>${list.map((p) => `<li>${link(`/wines/${p.id}`, fullName(p))} — ${hk(num(p.promo_price) ?? num(p.price))}</li>`).join("")}</ul>`;
   const uniq = (a: any[]) => Array.from(new Set(a.filter(Boolean).map(String)));
@@ -191,7 +191,7 @@ export function buildPage(urlPath: string, query: Record<string, any>, products:
   if (top === "brands" && parts[1]) {
     const raw = decodeURIComponent(parts[1]);
     const brand = brands.find((b) => b.toLowerCase() === raw.toLowerCase()) || raw;
-    const list = products.filter((p) => p.brand === brand);
+    const list = products.filter((p) => p.brand === brand && !isPromoOnlyItem(p));
     if (list.length === 0) {
       return { status: 404, title: "Brand not found | Terroir & Craft", description: DEFAULT_DESC, noindex: true,
         bodyHtml: `<h1>Brand not found</h1><p>${link("/brands", "All brands")}</p>` };

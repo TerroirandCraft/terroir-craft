@@ -1,6 +1,6 @@
 import { useParams, Link } from "wouter";
 import SeoHead from "@/components/SeoHead";
-import { brandTitle, brandMetaDesc } from "@/lib/slugs";
+import { brandTitle, brandMetaDesc, isPromoOnlyItem } from "@/lib/slugs";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Globe, MapPin, Star, BookOpen, Download } from "lucide-react";
 import type { Product } from "@/lib/products";
@@ -61,7 +61,7 @@ export default function BrandDetailPage() {
   });
 
   const brandProducts = products.filter(
-    p => p.brand.toLowerCase() === brand.toLowerCase()
+    p => p.brand.toLowerCase() === brand.toLowerCase() && !isPromoOnlyItem(p)
   );
   const info = BRAND_INFO[brand];
   const actualBrand = brandProducts[0]?.brand || brand;

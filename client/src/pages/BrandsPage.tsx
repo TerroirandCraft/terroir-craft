@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Globe, Star } from "lucide-react";
 import type { Product } from "@/lib/products";
 import { BRAND_INFO, formatPrice } from "@/lib/products";
+import { isPromoOnlyItem } from "@/lib/slugs";
 import { API_BASE } from "@/lib/queryClient";
 
 const BRAND_LOGO_FILES: Record<string, string> = {
@@ -164,6 +165,7 @@ export default function BrandsPage() {
   const brandMap: Record<string, { products: Product[]; exclusive: boolean }> = {};
   products.forEach(p => {
     if (p.type === "Whisky" || p.type === "Gin") return; // spirits live under Spirits & Others
+    if (isPromoOnlyItem(p)) return; // promotion-only items (1990s Italia) stay off Brand pages
     if (!brandMap[p.brand]) brandMap[p.brand] = { products: [], exclusive: !!p.exclusive };
     brandMap[p.brand].products.push(p);
     if (p.exclusive) brandMap[p.brand].exclusive = true;

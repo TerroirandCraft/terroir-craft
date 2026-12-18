@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { EVENTS } from "@shared/events";
 import { buildPage, renderHtml, LEGACY_PREFIX } from "./seo";
+import { isPromoOnlyItem } from "../client/src/lib/slugs";
 
 const BASE_URL = "https://www.terroirandcraft.online";
 
@@ -49,7 +50,7 @@ export function serveStatic(app: Express) {
       ];
 
       // Brand pages
-      const brands = [...new Set(products.map((p: any) => p.brand))];
+      const brands = [...new Set(products.filter((p: any) => !isPromoOnlyItem(p)).map((p: any) => p.brand))];
       const brandPages = brands.map((b: any) => ({
         loc: `/brands/${encodeURIComponent(b)}`,
         priority: "0.7",

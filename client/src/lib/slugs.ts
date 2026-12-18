@@ -157,3 +157,8 @@ export function occasionTitle(occasion: string): string {
   };
   return `${labels[occasion] || occasion} — Curated Selection | Terroir & Craft`;
 }
+
+/** Items that live only on a promotion page (e.g. 1990s Italia) and must not create or fill Brand pages. */
+export function isPromoOnlyItem(p: any): boolean {
+  return p?.promotion === 'italia1990s' || (Array.isArray(p?.promotions) && p.promotions.includes('italia1990s'));
+}
