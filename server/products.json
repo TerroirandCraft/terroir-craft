@@ -409,7 +409,11 @@
     "tasting_note": "Layered and textural, seductive and seamless. Rich red fruits and ripe raspberry interwoven with soft chalky tannins and incredible structure. Source: Vivino",
     "ratings": [],
     "exclusive": true,
-    "image_url": "/bottle-shots/TCAU-TS0222.png"
+    "image_url": "/bottle-shots/TCAU-TS0222.png",
+    "promo_price": 128,
+    "promotions": [
+      "weekly"
+    ]
   },
   {
     "id": "TCAU-TS0321",
@@ -451,7 +455,10 @@
     "exclusive": true,
     "image": "/bottle-shots/TCAU-TS0322.png",
     "promo_price": 268,
-    "promotion": "winenow2026"
+    "promotion": "winenow2026",
+    "promotions": [
+      "weekly"
+    ]
   },
   {
     "id": "TCAU-TS0423",
@@ -469,7 +476,11 @@
     "tasting_note": "Electric crimson hues with very ripe fruit. Blended from three premium vineyards. Complex and powerful. Source: Wine-Searcher",
     "ratings": [],
     "exclusive": true,
-    "image_url": "/bottle-shots/TCAU-TS0423.png"
+    "image_url": "/bottle-shots/TCAU-TS0423.png",
+    "promo_price": 148,
+    "promotions": [
+      "weekly"
+    ]
   },
   {
     "id": "TCAU-TS0821",
@@ -487,7 +498,11 @@
     "tasting_note": "Premium white wine from Gnadenfrei vineyard. Aromatic with citrus and stone fruit. Crisp acidity with mineral complexity. Source: Tscharke Official",
     "ratings": [],
     "exclusive": true,
-    "image_url": "/bottle-shots/TCAU-TS0821.png"
+    "image_url": "/bottle-shots/TCAU-TS0821.png",
+    "promo_price": 360,
+    "promotions": [
+      "weekly"
+    ]
   },
   {
     "id": "TCAU-TS0921",
@@ -505,7 +520,11 @@
     "tasting_note": "Estate-grown Barossa blend from Gnadenfrei vineyard. Red fruit with balanced oak and structure. Complex and elegant expression. Medium to full-bodied. Source: Tscharke",
     "ratings": [],
     "exclusive": true,
-    "image_url": "/bottle-shots/TCAU-TS0921.png"
+    "image_url": "/bottle-shots/TCAU-TS0921.png",
+    "promo_price": 380,
+    "promotions": [
+      "weekly"
+    ]
   },
   {
     "id": "TCAU-TS0621",
@@ -523,7 +542,34 @@
     "tasting_note": "Estate-grown Barossa blend. Balanced with red fruit and spice aromatics. Smooth, approachable style for everyday drinking. Source: Tscharke Official",
     "ratings": [],
     "exclusive": true,
-    "image_url": "/bottle-shots/TCAU-TS0621.png"
+    "image_url": "/bottle-shots/TCAU-TS0621.png",
+    "promo_price": 80,
+    "promotions": [
+      "weekly"
+    ]
+  },
+  {
+    "id": "TCAU-TS1024",
+    "name": "Tscharke - Gnadenfrei North Shiraz 2024",
+    "brand": "Tscharke",
+    "country": "Australia",
+    "region": "Barossa",
+    "type": "Red",
+    "status": "Agency",
+    "size": "750ml",
+    "vintage": "2024",
+    "price": 570,
+    "price_display": "HK$570",
+    "grape": "Shiraz",
+    "tasting_note": "Semi-translucent crimson. Spice-driven bouquet of cardamom, clove, dried herbs and dried violets over dark plum and blueberry, with a mineral edge from the rugged slope. Precise, tight and linear on the palate with vivid forest fruit and floral notes, finishing long with exotic spice and velvety tannins. Organic and biodynamic, aged in concrete eggs. Source: Tscharke producer notes (Gnadenfrei North Shiraz)",
+    "ratings": [],
+    "exclusive": true,
+    "image_url": "/bottle-shots/TCAU-TS1024.png",
+    "promo_price": 368,
+    "promotions": [
+      "weekly"
+    ],
+    "new_arrival": true
   },
   {
     "id": "TCAU-LBJ0120",
